@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ôn tập GDĐP 11 – Đồng Tháp</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap">
+<style>
+:root{--ink:#16302a;--mute:#5d7069;--bg:#eef5f0;--card:#fff;--line:#d3e2d9;--c1:#b8336a;--c2:#17745a;--c3:#8f5b00;--ok:#137a3e;--bad:#c02a2a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:9px 16px;font-weight:700}
+button.main{background:var(--ink);color:#fff;border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--c1);outline-offset:2px}
+[hidden]{display:none!important}
+header{max-width:1100px;margin:auto;padding:20px 14px 8px}h1{margin:0 0 12px;font-size:clamp(1.4rem,5vw,2rem);font-weight:800}
+.tabs{display:flex;gap:8px}.tabs button{flex:1;max-width:240px}.tabs .on{background:var(--c1);border-color:var(--c1);color:#fff}
+main{max-width:1100px;margin:auto;padding:8px 14px 60px}
+.t1{--c:var(--c1)}.t2{--c:var(--c2)}.t3{--c:var(--c3)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:12px;scroll-margin-top:90px}
+h2{color:var(--c);font-size:1.15rem;margin:22px 0 10px}
+#bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#time{font-size:1.4rem;font-weight:800;font-variant-numeric:tabular-nums;margin-right:auto}#time.low{color:var(--bad)}
+.layout{display:grid;grid-template-columns:1fr 270px;gap:18px;align-items:start}
+aside{position:sticky;top:70px;max-height:calc(100vh - 90px);overflow:auto}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:12px}
+.grid button{padding:5px 0;font-size:.85rem;border:2px solid var(--c);border-radius:50% 4px 50% 50%}
+.grid .done{background:var(--c);color:#fff}.grid .right{background:var(--ok);border-color:var(--ok);color:#fff}.grid .miss{background:var(--bad);border-color:var(--bad);color:#fff}
+.q{border-left:5px solid var(--c)}.q p{margin:0 0 10px;font-weight:700}
+label{display:flex;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin-top:8px;cursor:pointer}
+label:has(:checked){border-color:var(--c);box-shadow:inset 0 0 0 1px var(--c)}
+input{accent-color:var(--c);flex:none;margin-top:5px}
+label.right{background:#e2f4e8;border-color:var(--ok)}label.right:after{content:"✓ Đúng";margin-left:auto;color:var(--ok);font-weight:700;white-space:nowrap}
+label.miss{background:#fdeaea;border-color:var(--bad)}label.miss:after{content:"✗ Sai";margin-left:auto;color:var(--bad);font-weight:700;white-space:nowrap}
+.note{margin-top:10px;font-size:.9rem;background:#fff4d6;padding:8px 12px;border-radius:8px}
+.memo{border:2px dashed var(--c);border-radius:12px;padding:10px 14px;margin:10px 0;font-weight:500}.memo b{color:var(--c)}
+.essay h3{margin:0 0 8px;font-size:1.05rem}.essay h4{margin:14px 0 4px;color:var(--c)}.essay ul{margin:0;padding-left:20px}.essay strong{color:var(--c)}
+.hide .ans{display:none}.hide.open .ans{display:block}
+table{width:100%;border-collapse:collapse;text-align:center}td,th{border:1px solid var(--line);padding:6px 4px}
+#result{font-weight:700;font-size:1.1rem}
+@media(max-width:800px){.layout{display:block}aside{position:static;max-height:none}.grid{grid-template-columns:repeat(10,1fr);gap:4px}.grid button{font-size:.75rem}.card{padding:14px}}
+@media(max-width:420px){.grid{grid-template-columns:repeat(6,1fr)}}
+:root[data-theme="dark"]{color-scheme:dark;--ink:#e6f2ec;--mute:#9db3aa;--bg:#0e1a17;--card:#172824;--line:#30483f;--c1:#f27aab;--c2:#4fc9a2;--c3:#e8b04a;--ok:#4ccb7c;--bad:#ff7b72}
+button.main,.tabs .on,.grid .done,.grid .right,.grid .miss{color:var(--card)}
+label.right{background:color-mix(in srgb,var(--ok) 16%,var(--card))}label.miss{background:color-mix(in srgb,var(--bad) 16%,var(--card))}
+#theme{margin-left:auto;flex:none!important}
+@media(max-width:420px){.tabs{flex-wrap:wrap}.tabs button{padding:8px 10px;font-size:.9rem}}
+#warn{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.7);display:grid;place-items:center;padding:20px}#warn .card{max-width:420px;text-align:center;border:3px solid var(--bad)}
+</style></head><body>
+<header><h1>🪷 Ôn tập GDĐP 11 – Đồng Tháp</h1>
+<div class="card" id="nojs" style="border:3px solid var(--bad)"><b>Trang chưa chạy được.</b> Bạn đang xem ở chế độ xem trước. Hãy mở file bằng trình duyệt có bật JavaScript (Safari, Chrome).</div>
+<div class="tabs"><button id="tab1" class="on">Ôn trắc nghiệm</button><button id="tab2">Ôn tự luận</button><button id="theme"></button></div></header>
+<main>
+<section id="tn">
+ <div class="card" id="intro"><p><b>60 câu, 90 phút.</b> Gồm 3 phần, mỗi phần 20 câu. Hết giờ, bài tự nộp. Mỗi lần làm, câu hỏi và đáp án được đảo lại.<br><b>Chống gian lận:</b> chuyển tab hoặc rời màn hình lần 1 sẽ bị cảnh báo, lần 2 bài tự nộp.</p><button class="main" id="start">Bắt đầu làm bài</button></div>
+ <div id="exam" hidden>
+  <div id="bar"><span id="time">90:00</span><span id="count"></span><button class="main" id="submit">Nộp bài</button><button id="wrong" hidden>Chỉ xem câu sai</button><button id="again" hidden>Làm lại</button></div>
+  <div class="card" id="result" hidden></div>
+  <div class="layout"><div id="list"></div><aside class="card" id="nav"></aside></div>
+ </div>
+</section>
+<section id="tl" hidden>
+ <button id="cover">Che đáp án để tự nhớ</button>
+
+ <article class="card essay t1"><h3>Câu 1. Trình bày cuộc đời và sự nghiệp cụ Phó bảng Nguyễn Sinh Sắc tại Cao Lãnh. Em rút ra bài học gì?</h3><div class="ans">
+ <div class="memo">Nhớ 3 mốc: <b>1917</b> đến → <b>1928</b> trở lại → <b>1929</b> qua đời.<br>Bài học: <b>Học – Thanh – Yêu – Đức</b>.</div>
+ <h4>Cuộc đời tại Cao Lãnh</h4><ul>
+ <li><strong>Năm 1917</strong> về Cao Lãnh, kết thân với nhà nho yêu nước (Lê Văn Đáng, Trần Bá Lê, Võ Hoành).</li>
+ <li>Ông <strong>Trần Bá Lê</strong> dựng nhà nhỏ để xem mạch bốc thuốc, dạy nghề y.</li>
+ <li><strong>Năm 1928</strong> trở lại, sống ở nhà ông <strong>Năm Giáo</strong>, làm việc tại tiệm thuốc <strong>Hằng An Đường</strong>.</li>
+ <li>Người giàu lấy tiền, <strong>người nghèo miễn phí</strong>.</li>
+ <li>Qua đời <strong>27/11/1929</strong>, thọ 67 tuổi, an táng bên <strong>chùa Hòa Long</strong>.</li></ul>
+ <h4>Bài học</h4><ul>
+ <li><strong>Học:</strong> tinh thần hiếu học, kiên trì vượt khó.</li>
+ <li><strong>Thanh:</strong> sống thanh đạm, không ham danh lợi.</li>
+ <li><strong>Yêu:</strong> yêu nước thương dân, quan niệm "học tập để làm người".</li>
+ <li><strong>Đức:</strong> tấm gương về đức độ, nhân cách cho thế hệ trẻ.</li></ul></div></article>
+
+ <article class="card essay t2"><h3>Câu 2. Trình bày các loại tài nguyên du lịch ở Đồng Tháp. Tỉnh cần thực hiện những giải pháp gì để phát triển du lịch theo hướng bền vững?</h3><div class="ans">
+ <div class="memo">Tự nhiên: <b>Địa – Khí – Nước – Sinh</b>.<br>Giải pháp: <b>Hạ tầng – Bảo tồn – Nhân lực – Liên kết – Quảng bá</b>.</div>
+ <h4>Tài nguyên tự nhiên</h4><ul>
+ <li><strong>Địa hình:</strong> bãi biển Tân Thành, cù lao Thới Sơn, cù lao Long Khánh.</li>
+ <li><strong>Khí hậu:</strong> cận xích đạo gió mùa.</li>
+ <li><strong>Nguồn nước:</strong> sông Tiền, kênh rạch.</li>
+ <li><strong>Sinh vật:</strong> Vườn quốc gia Tràm Chim, Gáo Giồng, trại rắn Đồng Tâm.</li></ul>
+ <h4>Tài nguyên văn hóa</h4><ul><li><strong>276</strong> di tích lịch sử văn hóa xếp hạng; lễ hội; văn nghệ dân gian; công trình kiến trúc.</li></ul>
+ <h4>Giải pháp</h4><ul>
+ <li>Đầu tư cơ sở <strong>hạ tầng</strong> du lịch.</li>
+ <li><strong>Bảo tồn</strong> tài nguyên du lịch tự nhiên và văn hóa.</li>
+ <li>Đào tạo <strong>nguồn nhân lực</strong> du lịch.</li>
+ <li><strong>Liên kết</strong> du lịch với các tỉnh trong vùng.</li>
+ <li><strong>Quảng bá</strong>, xúc tiến du lịch, ứng dụng công nghệ số.</li></ul></div></article>
+
+ <article class="card essay t3"><h3>Câu 3. Trình bày tiêu chí xác định DN nhỏ theo NĐ 80/2021. DN nhỏ có vai trò gì trong phát triển KT–XH tỉnh Đồng Tháp?</h3><div class="ans">
+ <div class="memo">Nhớ 2 dãy số: Nông – công – xây <b>100 · 50 · 20</b>; Thương mại – dịch vụ <b>50 · 100 · 50</b>.</div>
+ <h4>Tiêu chí (Điều 5, NĐ 80/2021)</h4>
+ <table><tr><th>Không quá</th><th>Nông, công nghiệp, xây dựng</th><th>Thương mại, dịch vụ</th></tr>
+ <tr><td>Lao động BHXH</td><td>100 người</td><td>50 người</td></tr><tr><td>Doanh thu, <b>hoặc</b></td><td>50 tỷ</td><td>100 tỷ</td></tr><tr><td>Nguồn vốn</td><td>20 tỷ</td><td>50 tỷ</td></tr></table>
+ <ul><li>Và không phải là DN siêu nhỏ.</li></ul>
+ <h4>Vai trò tại Đồng Tháp</h4><ul>
+ <li>Tạo <strong>việc làm</strong> cho người lao động địa phương.</li>
+ <li>Cung cấp <strong>sản phẩm, dịch vụ</strong> đa dạng (chế biến nông sản, thực phẩm, thương mại).</li>
+ <li>Góp phần <strong>phát triển kinh tế – xã hội</strong>.</li>
+ <li>Hình thức phổ biến: DN tư nhân, công ty TNHH, hợp tác xã.</li></ul></div></article>
+</section>
+</main>
+<div id="warn" role="alertdialog" aria-modal="true" hidden><div class="card"><h2 id="wtitle"></h2><p id="wtext"></p><button class="main" id="wok"></button></div></div>
+<script>
+document.getElementById('nojs').remove();
+const DATA=[{"name":"Nhân vật lịch sử, danh nhân","q":[{"q":"Trong phong trào đấu tranh cách mạng giải phóng dân tộc, đồng chí Phan Văn Khỏe có đóng góp tiêu biểu nào gắn liền với biểu tượng thiêng liêng của Tổ quốc Việt Nam?","opts":["Trực tiếp chỉ đạo thiết kế lá Cờ đỏ sao vàng năm cánh.","Sáng tác ca khúc Tiến quân ca phổ biến ở chiến khu Nam Bộ.","Khởi xướng và thành lập Hội Việt Nam Cách mạng Thanh niên.","Soạn thảo bản Đề cương văn hóa Việt Nam đầu tiên."],"ans":0},{"q":"Kỹ sư Lưu Văn Lang – người con ưu tú quê Sa Đéc – là sinh viên Nam Kỳ đầu tiên tốt nghiệp kỹ sư tại Pháp với chuyên ngành đào tạo nào?","opts":["Kỹ sư chế tạo máy bay và vũ khí quân dụng.","Kỹ sư canh nông và nghiên cứu thổ nhưỡng.","Kỹ sư công nghệ chuyên ngành cầu cống.","Kỹ sư địa chất và khai thác mỏ than."],"ans":2},{"q":"Nhằm ghi nhận và tri ân công lao to lớn của liệt sĩ Nguyễn Văn Tiếp đối với căn cứ kháng chiến Đồng Tháp Mười, chính quyền cách mạng Nam Bộ đã thực hiện việc làm nào sau đây?","opts":["Đổi tên tuyến đường thủy kinh Tổng đốc Lộc thành kinh Nguyễn Văn Tiếp.","Xây dựng trường đào tạo cán bộ kháng chiến đầu tiên mang tên ông.","Đặt tên ông cho khu bảo tồn sinh thái trọng điểm của tỉnh.","Thành lập nhà lưu niệm Nguyễn Văn Tiếp tại xã Bến Lức."],"ans":0},{"q":"Công trình nghiên cứu khoa học tiêu biểu do Giáo sư Nguyễn Tấn Gi Trọng chủ trì, đánh dấu một bước quan trọng trong việc điều tra cơ bản về thể chất con người Việt Nam là","opts":["nghiên cứu điều chế huyết thanh phòng chống bệnh truyền nhiễm.","tập công trình Hằng số sinh học người Việt Nam.","bộ tài liệu hướng dẫn phòng chống bệnh đau mắt hột học đường.","công trình khảo cứu sinh lý thực vật và thổ nhưỡng Nam Bộ."],"ans":1},{"q":"Để tôn vinh và tri ân những cống hiến xuất sắc của cố Thứ trưởng Bộ Giáo dục và Đào tạo Lê Vũ Hùng đối với sự nghiệp giáo dục tỉnh nhà và cả nước, công trình nào tại Đồng Tháp đã được đặt theo tên của ông?","opts":["Trường Trung học phổ thông chuyên thành phố Cao Lãnh.","Trung tâm Học liệu tại Trường Đại học Đồng Tháp.","Thư viện tổng hợp tỉnh Đồng Tháp tại thị xã Sa Đéc.","Quỹ khuyến học dành cho học sinh nghèo vượt khó của tỉnh."],"ans":1},{"q":"Vợ cụ Nguyễn Sinh Sắc là","opts":["bà Trần Thị Sanh.","bà Hoàng Thị Loan.","bà Hà Thị Hy.","bà Nguyễn Thị Thanh."],"ans":1},{"q":"Tại Cao Lãnh, cụ Nguyễn Sinh Sắc sống bằng nghề","opts":["dạy học và bốc thuốc.","buôn bán.","làm ruộng.","thợ mộc."],"ans":0},{"q":"Cụ Nguyễn Sinh Sắc được an táng tại","opts":["Huế.","bên cạnh chùa Hòa Long, Cao Lãnh.","Mỹ Tho.","Sài Gòn."],"ans":1},{"q":"Nhà nho nào nhận cụ Nguyễn Sinh Sắc về nuôi dạy?","opts":["Phan Bội Châu.","Hoàng Xuân Đường.","Phan Châu Trinh.","Vương Thúc Quý."],"ans":1},{"q":"Ông Trần Bá Lê giúp cụ Nguyễn Sinh Sắc","opts":["mở trường.","dựng nhà nhỏ để xem mạch bốc thuốc.","tổ chức khởi nghĩa.","xuất bản sách."],"ans":1},{"q":"Cụ Nguyễn Sinh Sắc từng kết bạn tâm giao với","opts":["Phan Bội Châu, Phan Châu Trinh.","Chủ tịch Hồ Chí Minh, đồng chí Trần Phú.","Nguyễn Ái Quốc, Lê Duẩn.","Võ Nguyên Giáp, Phạm Văn Đồng."],"ans":0},{"q":"Cụ Nguyễn Sinh Sắc là thân sinh của vị lãnh tụ nào?","opts":["Chủ tịch Hồ Chí Minh.","Chủ tịch Tôn Đức Thắng.","Đại tướng Võ Nguyên Giáp.","Thủ tướng Phạm Văn Đồng."],"ans":0},{"q":"Năm 1894, cụ Nguyễn Sinh Sắc đỗ","opts":["Phó bảng.","Cử nhân.","Tiến sĩ.","Tú tài."],"ans":1},{"q":"Sau khi đỗ đạt, cụ Nguyễn Sinh Sắc mấy lần từ chối làm quan?","opts":["1 lần.","2 lần.","3 lần.","4 lần."],"ans":1},{"q":"Đồng chí Phan Văn Khỏe, nhân vật lịch sử tiêu biểu của tỉnh Đồng Tháp, có đóng góp nổi bật nào sau đây trong quá trình hoạt động cách mạng?","opts":["Trực tiếp chỉ đạo thiết kế lá cờ đỏ sao vàng năm cánh, sau này trở thành Quốc kỳ Việt Nam.","Thành lập Hội Khai Trí Tiến Đức nhằm phát triển giáo dục ở Nam Bộ.","Xây dựng Bộ môn Sinh lý học tại Trường Đại học Y Hà Nội.","Biên soạn chương trình học hàm thụ cho cán bộ và chiến sĩ trong tỉnh."],"ans":0},{"q":"Kỹ sư Lưu Văn Lang, người con tiêu biểu của tỉnh Đồng Tháp trong lĩnh vực khoa học – công nghệ, được biết đến với thành tựu nào sau đây?","opts":["Là người xây dựng nền tài chính cách mạng ở Nam Bộ trong kháng chiến chống Pháp.","Là kỹ sư người Nam Kỳ đầu tiên tốt nghiệp ngành kỹ sư công nghệ ngành cầu cống tại Pháp.","Là người đặt nền móng cho việc xây dựng và phát triển ngành Quân y cách mạng Việt Nam.","Là người đào tạo đội ngũ giáo viên kháng chiến cho tỉnh Mỹ Tho trong cuộc kháng chiến chống Mỹ."],"ans":1},{"q":"Cụ Nguyễn Sinh Sắc, một nhân vật lịch sử tiêu biểu gắn với tỉnh Đồng Tháp, được nhân dân địa phương ghi nhớ và tôn vinh bởi sự kiện nào sau đây?","opts":["Cụ từng sinh sống, hoạt động và có những đóng góp về tư tưởng, đạo đức đối với nhân dân.","Cụ trực tiếp lãnh đạo phong trào đấu tranh chống thực dân Pháp tại Đồng Tháp (năm 1940).","Cụ là người sáng lập tổ chức Việt Nam Quốc dân Đảng tại Nam Bộ.","Cụ trực tiếp chỉ huy cuộc khởi nghĩa giành chính quyền tại Cao Lãnh năm 1945."],"ans":0},{"q":"Trong quá trình hoạt động cách mạng, liệt sĩ Nguyễn Văn Tiếp đã có những đóng góp quan trọng đối với phong trào kháng chiến ở Mỹ Tho và Khu 8. Điều nào sau đây thể hiện rõ nhất vai trò của đồng chí?","opts":["Góp phần xây dựng, phát triển phong trào kháng chiến ở Mỹ Tho và Khu 8 trên cương vị lãnh đạo.","Tập trung nghiên cứu và phát triển các công trình khoa học phục vụ ngành y tế.","Trực tiếp tổ chức các lớp đào tạo giáo viên cho ngành giáo dục tỉnh Đồng Tháp sau năm 1975.","Tham gia xây dựng các công trình giao thông hiện đại phục vụ phát triển kinh tế tỉnh Mỹ Tho."],"ans":0},{"q":"Nhà giáo Nguyễn Nhựt Ánh đã tổ chức đào tạo giáo viên, trực tiếp giảng dạy các lớp sư phạm cấp tốc và tổ chức các lớp học hàm thụ cho cán bộ, chiến sĩ trong thời kỳ kháng chiến. Những hoạt động này thể hiện ý nghĩa nào sau đây?","opts":["Góp phần đáp ứng nhu cầu giáo dục, xây dựng đội ngũ giáo viên phục vụ kháng chiến.","Tạo điều kiện để mở rộng hoạt động thương mại và giao lưu văn hóa giữa các địa phương.","Góp phần xây dựng hệ thống giáo dục đại học chuyên sâu về khoa học – công nghệ ở miền Nam.","Chủ yếu phục vụ việc đào tạo đội ngũ cán bộ quản lí hành chính cho chính quyền đương thời."],"ans":0},{"q":"Qua tìm hiểu những tấm gương nhân vật lịch sử và danh nhân tiêu biểu của tỉnh Đồng Tháp, hành động nào sau đây thể hiện phù hợp nhất việc học tập những tấm gương đó?","opts":["Chủ động học tập và phát huy trách nhiệm của bản thân để góp phần xây dựng quê hương.","Chỉ tìm hiểu những nhân vật có thành tích nổi bật trong lĩnh vực mà mình yêu thích.","Cho rằng những đóng góp của các nhân vật lịch sử chỉ có ý nghĩa trong quá khứ.","Chờ đến khi trưởng thành mới tham gia các hoạt động đóng góp cho cộng đồng."],"ans":0}]},{"name":"Du lịch Đồng Tháp","q":[{"q":"Đồng Tháp có vai trò là cầu nối giữa","opts":["vùng Đông Nam Bộ với Đồng bằng sông Cửu Long.","Tây Nguyên với Đông Nam Bộ.","miền Trung với miền Bắc.","Campuchia với Thái Lan."],"ans":0},{"q":"Ý nghĩa về mặt xã hội trong việc phát triển du lịch ở tỉnh Đồng Tháp là","opts":["tăng cường giao lưu quốc tế và thu ngoại tệ.","tạo việc làm và tăng thu nhập cho người dân.","sử dụng hợp lý tài nguyên tự nhiên và văn hóa.","góp phần bảo tồn các di tích lịch sử và làng nghề."],"ans":1},{"q":"Tài nguyên du lịch tự nhiên nào sau đây không thuộc tỉnh Đồng Tháp?","opts":["Bãi biển Tân Thành.","Vườn quốc gia Tràm Chim.","Cù lao Long Khánh.","Cù Lao Chàm."],"ans":3},{"q":"Tài nguyên du lịch văn hóa của tỉnh Đồng Tháp đa dạng và phong phú bao gồm","opts":["Lễ hội, làng nghề, di tích lịch sử, vườn quốc gia.","Di tích văn hóa, lễ hội, làng nghề, ẩm thực.","lễ hội, làng nghề, ẩm thực, nhiều thắng cảnh.","mạng lưới song ngòi chằng chịt, làng nghề đa dạng."],"ans":1},{"q":"Trên địa bàn Đồng Tháp có khoảng bao nhiêu xã có sông Tiền hoặc sông Hậu chảy qua?","opts":["50 xã.","70 xã.","90 xã.","110 xã."],"ans":2},{"q":"Vườn quốc gia Tràm Chim thuộc loại tài nguyên du lịch","opts":["văn hóa.","tự nhiên.","nhân tạo.","tâm linh."],"ans":1},{"q":"Khí hậu Đồng Tháp thuộc loại","opts":["ôn đới gió mùa.","cận xích đạo gió mùa.","nhiệt đới khô.","hàn đới."],"ans":1},{"q":"Loại hình du lịch nào sau đây của tỉnh Đồng Tháp góp phần khai thác thế mạnh về tự nhiên?","opts":["Du lịch nghỉ dưỡng.","Du lịch tìm hiểu các di tích lịch sử.","Du lịch sinh thái.","Du lịch cộng đồng."],"ans":3},{"q":"Cù lao nào là điểm du lịch nổi tiếng thuộc Đồng Tháp?","opts":["Cù lao Phố.","Cù lao Thới Sơn.","Cù lao Ông Hổ.","Cù lao Dung."],"ans":1},{"q":"Di tích nào sau đây có giá trị văn hóa khảo cổ học?","opts":["Khu lăng mộ Hoàng Gia.","Di tích chiến thắng Rạch Gầm - Xoài Mút.","Làng cổ Đông Hoà Hiệp","Khu di tích Gò Tháp."],"ans":3},{"q":"Nhận định nào sau đây đúng với sự phát triển ngành du lịch của tỉnh Đồng Tháp trong những năm qua?","opts":["Số lượt khách quốc tế tăng mạnh, khách nội địa giảm.","Số lượt khách quốc tế giảm, khách nội địa tăng.","Số lượt khách du lịch và doanh thu du lịch tăng.","Số lượt khách du lịch quốc tế nhiều hơn khách du lịch nội địa."],"ans":2},{"q":"Bãi biển Tân Thành thuộc loại tài nguyên du lịch","opts":["văn hóa.","tự nhiên.","nhân tạo.","tâm linh."],"ans":1},{"q":"Vai trò quan trọng của ngành du lịch đối với kinh tế tỉnh Đồng Tháp là","opts":["tạo nhiều việc làm cho người dân địa phương.","đóng góp vào tổng sản phẩm (GRDP) của tỉnh.","đóng góp đáng kể vào ngân sách giáo dục quốc gia.","bảo tồn các giá trị văn hóa lâu đời."],"ans":1},{"q":"Trại rắn Đồng Tâm thuộc loại tài nguyên du lịch","opts":["tự nhiên (sinh vật).","văn hóa.","tâm linh.","công nghiệp."],"ans":0},{"q":"Hoạt động du lịch ở Đồng Tháp diễn ra","opts":["chỉ mùa khô.","chỉ mùa mưa.","quanh năm.","chỉ dịp Tết."],"ans":2},{"q":"Các lĩnh vực hỗ trợ phát triển du lịch ở tỉnh Đồng Tháp gồm","opts":["giao thông, bảo hiểm, tài chính.","giao thông, khách sạn, sân bay.","bảo hiểm, tài chính, đường sắt.","giao thông, bảo hiểm, cơ sở lưu trú."],"ans":0},{"q":"Khu du lịch sinh thái Gáo Giồng có ý nghĩa đối với phát triển du lịch là do","opts":["có nhiều khách sạn.","có hệ sinh thái phong phú.","vị trí gần sân bay.","có nhiều khu vui chơi."],"ans":1},{"q":"Địa điểm nào sau đây không thuộc nhóm tài nguyên du lịch văn hóa ở tỉnh Đồng Tháp?","opts":["Lễ hội Nghinh Ông.","Làng Hoa Sa Đéc.","Khu di tích Xẻo Quýt.","Cù lao Thới Sơn"],"ans":3},{"q":"Nguồn nước sông Tiền có tiềm năng lớn để phát triển","opts":["khai thác khoáng sản.","du lịch sông nước miệt vườn.","công nghiệp nặng.","phát triển thủy điện."],"ans":1},{"q":"Để tăng cường quảng bá du lịch của tỉnh Đồng Tháp, giải pháp nào sau đây không phù hợp?","opts":["Đổi mới cách thức quảng bá, tăng cường ứng dụng công nghệ thông tin.","Xây dựng thương hiệu gắn với hình ảnh đặc trưng.","Nâng cao chất lượng các ấn phẩm quảng bá thế mạnh du lịch.","Xử lý tình trạng đeo bám, ép khách, nâng giá."],"ans":3}]},{"name":"Doanh nghiệp nhỏ","q":[{"q":"Tiêu chí xác định doanh nghiệp nhỏ gồm","opts":["vốn, số lượng lao động và doanh thu.","chỉ vốn.","chỉ lao động.","chỉ doanh thu."],"ans":0},{"q":"DN nhỏ trong nông nghiệp, công nghiệp sử dụng lao động BHXH không quá","opts":["50 người.","100 người.","200 người.","300 người."],"ans":1},{"q":"DN nhỏ trong thương mại, dịch vụ sử dụng lao động BHXH không quá","opts":["30 người.","50 người.","100 người.","200 người."],"ans":1},{"q":"Nghị định nào quy định tiêu chí DN nhỏ và vừa?","opts":["NĐ 60/2021.","NĐ 80/2021.","NĐ 100/2021.","NĐ 120/2021."],"ans":1},{"q":"Tổng doanh thu DN nhỏ nông nghiệp, công nghiệp không quá","opts":["20 tỷ.","30 tỷ.","50 tỷ.","100 tỷ."],"ans":2},{"q":"Tổng nguồn vốn DN nhỏ thương mại, dịch vụ không quá","opts":["20 tỷ.","30 tỷ.","50 tỷ.","100 tỷ."],"ans":2},{"q":"DN nhỏ nhằm thực hiện","opts":["hoạt động từ thiện.","sản xuất, kinh doanh và thu lợi nhuận.","hoạt động chính trị.","hoạt động tôn giáo."],"ans":1},{"q":"Hình thức pháp lý phổ biến DN nhỏ ở Đồng Tháp gồm","opts":["chỉ DN nhà nước.","DN tư nhân, công ty TNHH, hợp tác xã.","chỉ công ty cổ phần.","chỉ tập đoàn."],"ans":1},{"q":"Cơ sở sản xuất nem, bì, chả lụa tiêu biểu thuộc","opts":["xã Thanh Bình.","xã Lai Vung.","xã Mỹ Hiệp.","xã Tân Phú."],"ans":1},{"q":"Tổng doanh thu DN nhỏ thương mại, dịch vụ không quá","opts":["50 tỷ.","80 tỷ.","100 tỷ.","150 tỷ."],"ans":2},{"q":"DN nhỏ có vai trò quan trọng trong","opts":["chỉ kinh tế.","phát triển KT–XH địa phương.","chỉ ô nhiễm.","chỉ văn hóa."],"ans":1},{"q":"Tổng nguồn vốn DN nhỏ nông nghiệp, công nghiệp không quá","opts":["10 tỷ.","20 tỷ.","30 tỷ.","50 tỷ."],"ans":1},{"q":"Nghị định 80/2021 do ai ban hành?","opts":["Chủ tịch nước.","Thủ tướng Chính phủ.","Bộ trưởng Bộ Công Thương.","Chủ tịch UBND tỉnh."],"ans":1},{"q":"Nghị định 80/2021 ban hành ngày","opts":["11/01/2021.","11/02/2021.","11/03/2021.","11/04/2021."],"ans":2},{"q":"DN nhỏ phổ biến ở","opts":["chỉ nước phát triển.","hầu hết các quốc gia.","chỉ Việt Nam.","chỉ Đông Nam Á."],"ans":1},{"q":"DN nhỏ Đồng Tháp phổ biến trong lĩnh vực","opts":["chỉ CNTT.","chế biến nông sản, thực phẩm, thương mại.","chỉ khai khoáng.","chỉ hàng không."],"ans":1},{"q":"DN nhỏ phân biệt với DN siêu nhỏ dựa trên","opts":["chỉ tên.","tiêu chí vốn, lao động, doanh thu.","chỉ địa điểm.","chỉ ngành nghề."],"ans":1},{"q":"Công ty TNHH là viết tắt của","opts":["Công ty trách nhiệm hữu hạn.","Công ty thương mại hợp hiến.","Công ty tài hóa hữu lợi.","Công ty tín hiệu hàng hải."],"ans":0},{"q":"DN nhỏ Đồng Tháp đóng góp thông qua","opts":["tạo việc làm, cung cấp sản phẩm, dịch vụ.","chỉ nộp thuế.","chỉ xuất khẩu.","chỉ nhập khẩu."],"ans":0},{"q":"Việc xác định DN nhỏ ở mỗi quốc gia","opts":["giống nhau.","có sự khác nhau.","không quy định.","do DN tự quyết."],"ans":1}]}];
+const $=id=>document.getElementById(id);
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let qs=[],end=0,timer=0,running=false;
+function start(){
+ strikes=0;away=false;$('warn').hidden=true;
+ qs=[];$('list').innerHTML='';$('nav').innerHTML='';let n=0;
+ DATA.forEach((s,p)=>{
+  const h=`Phần ${p+1}. ${s.name}`,cls='t'+(p+1);
+  $('list').insertAdjacentHTML('beforeend',`<h2 class="${cls}">${h}</h2>`);
+  $('nav').insertAdjacentHTML('beforeend',`<div class="${cls}"><b>Phần ${p+1}</b><div class="grid" id="g${p}"></div></div>`);
+  mix(s.q).forEach(q=>{
+   const i=n++,opts=mix(q.opts.map((t,k)=>({t,ok:k===q.ans})));
+   const el=document.createElement('article');el.className='card q '+cls;
+   el.innerHTML=`<p></p>`+opts.map((o,k)=>`<label><input type="radio" name="q${i}" value="${k}"><span></span></label>`).join('');
+   el.firstChild.textContent=`Câu ${i+1}. ${q.q}`;
+   el.querySelectorAll('span').forEach((e,k)=>e.textContent='ABCD'[k]+'. '+opts[k].t);
+   const b=document.createElement('button');b.textContent=i+1;b.onclick=()=>{el.hidden=false;el.scrollIntoView()};
+   el.onchange=()=>{b.className='done';count()};
+   $('list').append(el);$('g'+p).append(b);qs.push({el,b,opts,p});
+  });
+ });
+ $('intro').hidden=true;$('exam').hidden=false;$('result').hidden=true;
+ $('submit').hidden=false;$('wrong').hidden=$('again').hidden=true;$('wrong').textContent='Chỉ xem câu sai';
+ end=Date.now()+90*60000;running=true;clearInterval(timer);timer=setInterval(tick,500);tick();count();scrollTo(0,0);
+}
+let strikes=0,away=false;
+function notice(title,text,btn){$('wtitle').textContent=title;$('wtext').textContent=text;$('wok').textContent=btn;$('warn').hidden=false;$('wok').focus()}
+function leave(){
+ if(!running||away)return;away=true;
+ if(++strikes===1)notice('⚠️ Cảnh báo lần 1','Bạn vừa rời màn hình làm bài. Nếu rời thêm một lần nữa, bài sẽ tự nộp. Đồng hồ vẫn đang chạy.','Tiếp tục làm bài');
+ else{finish();notice('Bài đã được nộp','Bạn đã rời màn hình làm bài 2 lần.','Xem kết quả')}
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)leave();else away=false});
+addEventListener('blur',leave);addEventListener('focus',()=>away=false);
+$('wok').onclick=()=>{away=false;$('warn').hidden=true};
+const answered=()=>qs.filter(q=>q.el.querySelector(':checked')).length;
+function count(){$('count').textContent=`Đã làm ${answered()}/${qs.length}`;disarm()}
+function disarm(){$('submit').textContent='Nộp bài';delete $('submit').dataset.sure}
+function tick(){
+ const s=Math.max(0,Math.ceil((end-Date.now())/1000));
+ $('time').textContent=String(s/60|0).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+ $('time').classList.toggle('low',s<=300);
+ if(!s)finish();
+}
+function finish(){
+ if(!running)return;running=false;clearInterval(timer);$('warn').hidden=true;
+ let right=0;
+ qs.forEach(q=>{
+  const c=q.el.querySelector(':checked'),good=!!(c&&q.opts[c.value].ok);if(good)right++;
+  q.el.querySelectorAll('label').forEach((l,k)=>{l.firstChild.disabled=true;if(q.opts[k].ok)l.classList.add('right');else if(l.firstChild.checked)l.classList.add('miss')});
+  q.b.className=good?'right':'miss';q.ok=good;
+ });
+ $('result').innerHTML=`Điểm: ${(right/6).toFixed(2)}/10<br>Đúng: ${right} câu<br>Sai: ${60-right} câu`;
+ $('result').hidden=false;$('submit').hidden=true;$('wrong').hidden=$('again').hidden=false;disarm();scrollTo(0,0);
+}
+$('start').onclick=$('again').onclick=start;
+$('submit').onclick=e=>{const left=qs.length-answered();if(left&&!e.target.dataset.sure){e.target.dataset.sure=1;e.target.textContent=`Còn ${left} câu, bấm lần nữa để nộp`;return}finish()};
+$('wrong').onclick=e=>{const on=e.target.textContent==='Chỉ xem câu sai';qs.forEach(q=>q.el.hidden=on&&q.ok);e.target.textContent=on?'Xem tất cả':'Chỉ xem câu sai'};
+[1,2].forEach(i=>$('tab'+i).onclick=()=>{$('tn').hidden=i!==1;$('tl').hidden=i!==2;$('tab1').className=i===1?'on':'';$('tab2').className=i===2?'on':''});
+const setTheme=m=>{document.documentElement.dataset.theme=m;$('theme').textContent=m==='dark'?'☀️ Nền sáng':'🌙 Nền tối'};
+let saved;try{saved=localStorage.getItem('theme')}catch(e){}
+setTheme(saved||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+$('theme').onclick=()=>{const m=document.documentElement.dataset.theme==='dark'?'light':'dark';setTheme(m);try{localStorage.setItem('theme',m)}catch(e){}};
+const essays=[...document.querySelectorAll('.essay')];
+$('cover').onclick=e=>{const on=!essays[0].classList.contains('hide');essays.forEach(a=>{a.classList.toggle('hide',on);a.classList.remove('open')});e.target.textContent=on?'Hiện tất cả đáp án':'Che đáp án để tự nhớ'};
+essays.forEach(a=>a.querySelector('h3').onclick=()=>a.classList.toggle('open'));
+onbeforeunload=e=>{if(running)e.preventDefault()};
+</script></body></html>
